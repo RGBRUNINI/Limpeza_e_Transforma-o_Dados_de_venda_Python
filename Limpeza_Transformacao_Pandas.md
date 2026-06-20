@@ -34,7 +34,181 @@ Ao final desta aula o aluno será capaz de:
 - Exportação da base tratada (`to_csv`)
 
 ---
+# PRÁTICA
 
+## 1. Importando a biblioteca
+
+```python
+import pandas as pd
+```
+
+## 2. Lendo o arquivo
+
+```python
+df = pd.read_csv(
+    "olist_dataset",
+    sep=";",
+    low_memory=False
+)
+```
+
+## 3. Visualizando os primeiros registros
+
+```python
+df.head()
+# ou
+df.sample(5)
+```
+
+**Objetivo:** conhecer a estrutura da base.
+
+## 4. Verificando o tamanho da base
+
+```python
+df.shape
+```
+
+## 5. Verificando os nomes das colunas
+
+```python
+df.columns
+```
+
+## 6. Removendo espaços dos nomes das colunas
+
+```python
+df.columns = df.columns.str.strip()
+```
+
+## 7. Informações gerais da base
+
+```python
+df.info()
+```
+
+## 8. Estatísticas das colunas numéricas
+
+```python
+df.describe()
+```
+
+## 9. Verificando valores nulos
+
+```python
+df.isnull().sum()
+```
+
+Ou:
+
+```python
+(df.isnull().mean() * 100).round(2)
+```
+
+## 10. Removendo registros duplicados
+
+```python
+df.shape
+
+df = df.drop_duplicates()
+
+df.shape
+```
+
+## 11. Convertendo datas
+
+```python
+df["data da compra"] = pd.to_datetime(
+    df["data da compra"],
+    errors="coerce"
+)
+```
+
+## 12. Criando novas colunas de data
+
+```python
+df["ano"] = df["data da compra"].dt.year
+df["mes"] = df["data da compra"].dt.month
+df["dia"] = df["data da compra"].dt.day
+df["dia_semana"] = df["data da compra"].dt.day_name()
+```
+
+## 13. Padronizando textos
+
+```python
+df["cidade do cliente"] = (
+    df["cidade do cliente"]
+    .str.strip()
+    .str.title()
+)
+
+df["estado do cliente"] = (
+    df["estado do cliente"]
+    .str.upper()
+)
+
+df["status do pedido"] = (
+    df["status do pedido"]
+    .str.lower()
+)
+```
+
+## 14. Convertendo colunas numéricas
+
+```python
+df["preço"] = pd.to_numeric(
+    df["preço"],
+    errors="coerce"
+)
+
+df["valor do pagamento"] = pd.to_numeric(
+    df["valor do pagamento"],
+    errors="coerce"
+)
+```
+
+## 15. Verificando novamente os tipos
+
+```python
+df.info()
+```
+
+## 16. Criando uma coluna de Valor Total
+
+```python
+df["valor total"] = (
+    df["preço"] +
+    df["valor do frete"]
+)
+```
+
+## 17. Criando uma classificação de avaliação
+
+```python
+df["classificacao"] = "Regular"
+
+df.loc[df["nota da avaliação"] >= 4, "classificacao"] = "Boa"
+df.loc[df["nota da avaliação"] == 5, "classificacao"] = "Excelente"
+```
+
+## 18. Conferindo o resultado
+
+```python
+df.head()
+```
+
+## 19. Salvando a nova base
+
+```python
+df.to_csv(
+    "olist_tratado.csv",
+    sep=";",
+    index=False
+)
+```
+
+---
+
+---
 
 # Exercícios
 
